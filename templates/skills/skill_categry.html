@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block title %}My Skills | Juel Rana{% endblock %}
+
+{% block content %}
+
+<!-- Minimal CSS only for Circular Progress Ring -->
+
+
+<section class="bg-dark">
+  <div class="container bg-navy bg-opacity-2">
+    <div class="row border-bottom border-3 border-success">
+      <!-- 1. Top Section: Skill Header -->
+      <div class=" text-center py-5">
+        <span class="badge bg-accent bg-opacity-10 text-white px-3 py-2 rounded-pill fw-semibold mb-2">
+          <i class="fa-solid fa-laptop-code me-2"></i>MY EXPERTISE
+        </span>
+        <h1 class="display-5 fw-bold text-white">
+          Skills & <span class="text-accent">Technologies</span>
+        </h1>
+        <p class="text-white mx-auto" style="max-width: 600px;">
+          A breakdown of my core technical skills, proficiency levels, and the tools I use to build modern web
+          applications.
+        </p>
+      </div>
+    </div>
+
+    <!--  Bottom Section: Skill Categories Cards -->
+    <div class="row g-4 py-5">
+      <!-- Category Card 1: Backend Development -->
+      {% if categories %}
+
+      {% for cat in categories %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card hover-card  h-100 border-0 shadow-sm rounded-4 text-center p-4">
+          <!-- Category Title -->
+          <h4 class=" fw-bold text-muted mb-4">{{ cat.name }}</h4>
+          <div class="card-body d-flex flex-column align-items-center">
+            <!-- Center: Icon inside Circular Progress Bar -->
+            <div class="circular-progress  d-flex align-items-center justify-content-center shadow-sm mb-3"
+              style="--progress: {{ cat.proficiency }};">
+              {% if cat.icon %}
+              <span class="text-link"><i class="{{ cat.icon}} fs-1 "></i></span>
+              {% endif %}
+            </div>
+            <!-- Percentage Badge -->
+            <span class="badge bg-light text-accent border mb-3">{{ cat.proficiency }}% Proficiency</span>
+            <!-- Below Icon: Others Skill Names -->
+            <p class="text-muted small mb-4">
+              <strong class="text-dark">All skills:
+              </strong <span class="text-link">
+              {% for skill in cat.skills.all %}
+              {{ skill.name }}{% if not forloop.last %}, {% endif %}
+              {% empty %}
+              No skills added
+              {% endfor %}
+              </span>
+            </p>
+            <!-- Bottom: Button -->
+            <div class="mt-auto w-100">
+              <a href="{% url 'skill_details' %}" class="btn btn-primary-custom rounded-pill w-100 fw-medium mb-4">
+                <b class="px-1">{{ cat.skills.count }}</b> Detail skills <i
+                  class="fa-solid fa-arrow-right-long mx-2"></i>
+              </a>
+              <a href="" class="btn btn-outline-custom rounded-pill w-100 fw-medium text-uppercase"> Contact Me</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+
+      {% else %}
+      <div class="row">
+        <div class="container">
+          <div class="card ">
+            <div class="card-body">
+              <p class="card-text">Category skills does not found.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}
