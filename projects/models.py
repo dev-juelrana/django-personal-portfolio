@@ -9,7 +9,7 @@ class Technology(models.Model):
     def save(self, *args, **kwargs):
             if not self.slug:
                 super().save(*args, **kwargs)
-                self.slug = f"{slugify(self.title)}-{self.pk}"
+                self.slug = f"{slugify(self.name)}-{self.pk}"
                 return super().save(update_fields=['slug'])
             super().save(*args, **kwargs)
 

@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="detail-section py-5 bg-navy">
+  <div class="container">
+    <div class="section-header text-center mb-5">
+      <span class="text-accent fw-semibold text-uppercase">my projects</span>
+      <h2 class="display-5 fw-bold mt-2 text-capitalize text-white"> all projects</h2>
+      <p class="text-white">Some of my recent work and persional projects.</p>
+    </div>
+
+    <div class="row g-4 py-4 mt-4">
+      {% for project in projects %}
+      <div class="col-lg-4 col-md-6">
+        <div class="card project-card h-100 border-0 shadow-sm">
+          {% if project.thumbnail.url %}
+          <img class="card-img-top project-thumbnail mb-3" src="{{project.thumbnail.url }}" alt="{{ project.title }}">
+          {% endif %}
+          <div class="card-body p-4">
+            <h5 class="card-title fw-bold text-accent">{{ project.title }}</h5>
+            <p class="card-text text-muted">{{ project.description | truncatewords:20 }} </p>
+            <div class="project-technologies mb-3">
+              {% for tech in project.technologies.all %}
+              <span class="badge bg-light text-dark border me-1 mb-1">{{ tech.name }}</span>
+              {% endfor %}
+            </div>
+            <a href="{% url 'projects:project_detail' project.slug %}"
+              class="btn btn-outline-custom btn-sm text-capitalize">view project</a>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center">
+        <p class="text-muted text-capitalize">no featured projects available yet.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}
