@@ -1,45 +1,98 @@
-<nav class="navbar navbar-expand-lg sticky-top site-nav">
-  <div class="container">
-    <a class="navbar-brand brand-mark" href="{% url 'home' %}">
-      <span class="brand-symbol">JR</span>
-      <span class="display-6 fw-bold brand-name">{{ site_setting.site_name }}
-        <span class="brand-dot">.</span>
-      </span>
-    </a>
+<header class="sticky-top site-header">
+  <nav
+    class="navbar navbar-expand-lg navbar-dark site-nav"
+    aria-label="Primary Navigation"
+  >
+    <div class="container">
+      <!-- Brand Logo / Image + Site Name -->
+      <a
+        class="navbar-brand brand-mark d-flex align-items-center gap-2"
+        href="{% url 'home' %}"
+        aria-label="Home"
+      >
+        {% if site_setting.logo %}
+        <img
+          src="{{ site_setting.logo.url }}"
+          alt="{{ site_setting.site_name|default:'Juel Rana' }} Logo"
+          class="brand-logo-img"
+          width="40"
+          height="40"
+        />
+        {% else %}
+        <span class="brand-symbol" aria-hidden="true">JR</span>
+        {% endif %}
+        <span class="fw-bold brand-name">
+          {{ site_setting.site_name|default:"Juel Rana" }}
+        </span>
+      </a>
 
-    <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
-      data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
+      <!-- Mobile Hamburger Toggle Button -->
+      <button
+        class="navbar-toggler border-0 shadow-none"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#mainNav"
+        aria-controls="mainNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
-    <div class="collapse navbar-collapse" id="mainNav">
-      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-        <li class="nav-item">
-          <a class="nav-link {% if request.path == '/' %}text-success fw-bold{% else %}text-white{% endif %}"
-            href="{% url 'home' %}">Home</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link {% if '/about/' in request.path %}text-success fw-bold{% else %}text-white{% endif %}"
-            href="{% url 'about' %}">About</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link {% if '/skill_categry/' in request.path %}text-success fw-bold{% else %}text-white{% endif %}"
-            href="{% url 'skill_categry' %}">Skills</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link {% if '/projects/' in request.path %}text-success fw-bold{% else %}text-white{% endif %}"
-            href="{% url 'projects:projects_page' %}">Projects</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-white" href="#experience">Experience</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-white" href="#contact">Contact</a>
-        </li>
-        <li class="nav-item ms-lg-2">
-          <a class="btn btn-nav" href="#contact">Let's talk <i class="bi bi-arrow-up-right ms-1"></i></a>
-        </li>
-      </ul>
+      <!-- Navigation Links -->
+      <div class="collapse navbar-collapse" id="mainNav">
+        {% with url_name=request.resolver_match.url_name %}
+        <ul
+          class="navbar-nav ms-auto align-items-lg-center gap-1 gap-lg-3 mt-3 mt-lg-0"
+        >
+          <li class="nav-item">
+            <a
+              class="nav-link {% if url_name == 'home' %}active fw-bold{% endif %}"
+              href="{% url 'home' %}"
+              >Home</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link {% if url_name == 'about' %}active fw-bold{% endif %}"
+              href="{% url 'about' %}"
+              >About</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link {% if url_name == 'skill_category' %}active fw-bold{% endif %}"
+              href="{% url 'skill_category' %}"
+              >Skills</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link {% if '/projects/' in request.path %}active fw-bold{% endif %}"
+              href="{% url 'projects:projects_page' %}"
+              >Projects</a
+            >
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'home' %}#experience"
+              >Experience</a
+            >
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'home' %}#contact">Contact</a>
+          </li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+            <a
+              class="btn-primary-custom w-100 w-lg-auto"
+              href="{% url 'home' %}#contact"
+            >
+              Let's talk
+              <i class="bi bi-arrow-up-right ms-1" aria-hidden="true"></i>
+            </a>
+          </li>
+        </ul>
+        {% endwith %}
+      </div>
     </div>
-  </div>
-</nav>
+  </nav>
+</header>

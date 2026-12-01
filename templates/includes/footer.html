@@ -1,12 +1,45 @@
-<footer class="site-footer">
+<footer class="site-footer" aria-label="Site Footer">
   <div class="container">
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
-      <a class="navbar-brand brand-mark" href="{% url 'home' %}"><span class="brand-symbol">JR</span><span
-          class="brand-name">Juel
-          Rana<span class="brand-dot">.</span></span></a>
-      <p class="footer-copy mb-0">Designed &amp; built with care. © <span id="year"></span> <a class="brand-name">Juel
-          Rana.</a></p>
-      <a href="#home" class="back-top">Back to top <i class="bi bi-arrow-up"></i></a>
+    <div
+      class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-4"
+    >
+      <!-- Brand Logo & Name -->
+      <a
+        class="navbar-brand brand-mark d-flex align-items-center gap-2"
+        href="{% url 'home' %}"
+        aria-label="{{ site_setting.site_name|default:'Juel Rana' }} Home"
+      >
+        {% if site_setting.logo %}
+        <img
+          src="{{ site_setting.logo.url }}"
+          alt="{{ site_setting.site_name|default:'Juel Rana' }} Logo"
+          class="brand-logo-img"
+          width="36"
+          height="36"
+        />
+        {% else %}
+        <span class="brand-symbol" aria-hidden="true">JR</span>
+        {% endif %}
+        <span class="fw-bold brand-name">
+          {{ site_setting.site_name|default:"Juel Rana" }}<span
+            class="brand-dot"
+            >.</span
+          >
+        </span>
+      </a>
+
+      <!-- Copyright Text -->
+      <p class="footer-copy mb-0 text-center">
+        Designed &amp; built with care. &copy; {% now "Y" %}
+        <a href="{% url 'home' %}" class="fw-semibold"
+          >{{ site_setting.site_name|default:"Juel Rana" }}</a
+        >. All rights reserved.
+      </p>
+
+      <!-- Back to Top Button -->
+      <a href="#" class="back-top" aria-label="Back to top of page">
+        Back to top <i class="bi bi-arrow-up ms-1" aria-hidden="true"></i>
+      </a>
     </div>
   </div>
 </footer>

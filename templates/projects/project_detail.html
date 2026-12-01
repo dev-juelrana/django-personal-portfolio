@@ -1,3 +1,236 @@
 {% extends 'base.html' %}
+
+{% block title %}{{ single_project.title }} | Juel Rana{% endblock %}
+
 {% block content %}
+
+<section class="project-details bg-main text-main min-vh-100 py-5" data-bs-theme="dark">
+  <div class="container">
+
+    <!-- 1. Page Header Section (Full Width) -->
+    <div class="p-4 p-md-5 mb-4 rounded-4 bg-secondary-surface border-line box-shadow text-center">
+      <span
+        class="badge bg-success bg-opacity-10 text-accent border border-success border-opacity-25 px-3 py-2 rounded-pill fw-semibold mb-3">
+        {{ single_project.get_status_display }}
+      </span>
+      <h1 class="display-5 fw-bold text-main mb-2">{{ single_project.title }}</h1>
+      <p class="text-muted col-lg-8 mx-auto mb-0">{{ single_project.description|truncatewords:25 }}</p>
+    </div>
+
+    <!-- 2. Middle Row: Left - Thumbnail Image, Right - Description & Technologies -->
+    <!-- 2. Middle Row: Left - Thumbnail Image, Right - Description & Technologies -->
+    <div class="row g-4 mb-4 align-items-start">
+
+      <!-- Left Column: Thumbnail Image (col-lg-7) -->
+      <div class="col-lg-7">
+        <div
+          class="rounded-4 overflow-hidden bg-soft border-line box-shadow d-flex align-items-center justify-content-center">
+          {% if single_project.thumbnail %}
+          {% if single_project.live_url %}
+          <a href="{{ single_project.live_url }}" target="_blank" rel="noopener noreferrer" class="w-100 d-block">
+            <img src="{{ single_project.thumbnail.url }}" alt="{{ single_project.title }}"
+              class="w-100 object-fit-cover" style="min-height: 360px; max-height: 460px;">
+          </a>
+          {% elif single_project.github_url %}
+          <a href="{{ single_project.github_url }}" target="_blank" rel="noopener noreferrer" class="w-100 d-block">
+            <img src="{{ single_project.thumbnail.url }}" alt="{{ single_project.title }}"
+              class="w-100 object-fit-cover" style="min-height: 360px; max-height: 460px;">
+          </a>
+          {% else %}
+          <img src="{{ single_project.thumbnail.url }}" alt="{{ single_project.title }}" class="w-100 object-fit-cover"
+            style="min-height: 360px; max-height: 460px;">
+          {% endif %}
+          {% else %}
+          <div class="text-center p-5">
+            <i class="fa-solid fa-laptop-code text-accent display-3 mb-3" aria-hidden="true"></i>
+            <p class="text-muted mb-0">No thumbnail available</p>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Right Column: Description (50 Words + Toggle) & Technologies Used (col-lg-5) -->
+      <div class="col-lg-5">
+        <div class="p-4 rounded-4 bg-secondary-surface border-line box-shadow">
+          <div>
+            <h4 class="fw-bold text-accent mb-3">About This Project</h4>
+
+            {% if single_project.description|wordcount > 50 %}
+            <!-- Truncated Description (First 50 Words) -->
+            <div id="shortDesc" class="text-muted lh-lg">
+              {{ single_project.description|truncatewords:50|linebreaks }}
+            </div>
+
+            <!-- Full Description (Hidden by Default) -->
+            <div id="fullDesc" class="text-muted lh-lg d-none">
+              {{ single_project.description|linebreaks }}
+            </div>
+
+            <!-- Read More / Show Less Toggle Button -->
+            <button type="button" id="toggleDescBtn" onclick="toggleDescription()"
+              class="btn btn-link text-accent p-0 fw-semibold text-decoration-none mb-4">
+              Read more <i class="fa-solid fa-chevron-down ms-1 small" aria-hidden="true"></i>
+            </button>
+            {% else %}
+            <!-- Full Description if 50 words or less -->
+            <div class="text-muted lh-lg mb-4">
+              {{ single_project.description|linebreaks }}
+            </div>
+            {% endif %}
+          </div>
+
+          <!-- Technologies Used -->
+          <div class="pt-3 border-top border-secondary border-opacity-25">
+            <h5 class="fw-bold text-accent mb-3">Technologies Used</h5>
+            <div class="d-flex flex-wrap gap-2">
+              {% for tech in single_project.technologies.all %}
+              <span class="badge bg-main text-accent border-line px-3 py-2 rounded-2 small fw-medium">
+                {{ tech.name }}
+              </span>
+              {% empty %}
+              <span class="text-muted small">No technologies listed.</span>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- 3. Bottom Row: Left - Gallery Carousel, Right - Project Information & Buttons -->
+    <div class="row g-4 align-items-stretch">
+
+      <!-- Left Column: Gallery Carousel (col-lg-7) -->
+      <div class="col-lg-7">
+        <div class="h-100 p-4 rounded-4 bg-secondary-surface border-line box-shadow">
+          <h4 class="fw-bold text-accent mb-3">Project Gallery</h4>
+
+          {% if single_project.images.all %}
+          <div id="projectGalleryCarousel" class="carousel slide rounded-3 overflow-hidden border-line"
+            data-bs-ride="carousel">
+
+            <!-- Indicators -->
+            <div class="carousel-indicators">
+              {% for image in single_project.images.all %}
+              <button type="button" data-bs-target="#projectGalleryCarousel" data-bs-slide-to="{{ forloop.counter0 }}"
+                class="{% if forloop.first %}active{% endif %}" aria-current="true"
+                aria-label="Slide {{ forloop.counter }}"></button>
+              {% endfor %}
+            </div>
+
+            <!-- Slides -->
+            <div class="carousel-inner bg-main">
+              {% for image in single_project.images.all %}
+              <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                <a href="{{ image.image.url }}" target="_blank" rel="noopener noreferrer">
+                  <img src="{{ image.image.url }}" class="d-block w-100 object-fit-cover"
+                    alt="{{ image.caption|default:single_project.title }}" style="height: 320px;">
+                </a>
+                {% if image.caption %}
+                <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded-2 py-1 px-2">
+                  <p class="small text-white mb-0">{{ image.caption }}</p>
+                </div>
+                {% endif %}
+              </div>
+              {% endfor %}
+            </div>
+
+            <!-- Controls -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#projectGalleryCarousel"
+              data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#projectGalleryCarousel"
+              data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Next</span>
+            </button>
+
+          </div>
+          {% else %}
+          <div class="d-flex flex-column align-items-center justify-content-center border-line rounded-3 bg-main p-4"
+            style="height: 250px;">
+            <i class="fa-regular fa-images text-accent fs-2 mb-2" aria-hidden="true"></i>
+            <p class="text-muted mb-0">No gallery images available.</p>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Right Column: Project Information & Action Buttons (col-lg-5) -->
+      <div class="col-lg-5">
+        <aside
+          class="h-100 p-4 rounded-4 bg-secondary-surface border-line box-shadow d-flex flex-column justify-content-between">
+          <div>
+            <h4 class="fw-bold text-accent mb-3">Project Information</h4>
+
+            <div class="d-flex justify-content-between py-2 border-bottom border-secondary border-opacity-25">
+              <span class="text-muted small">Status</span>
+              <strong class="text-main small">{{ single_project.get_status_display }}</strong>
+            </div>
+
+            <div class="d-flex justify-content-between py-2 border-bottom border-secondary border-opacity-25">
+              <span class="text-muted small">Created Date</span>
+              <strong class="text-main small">{{ single_project.created_at|timesince }} ago</strong>
+            </div>
+
+            <div class="d-flex justify-content-between py-2">
+              <span class="text-muted small">Last Updated</span>
+              <strong class="text-main small">{{ single_project.updated_at|timesince }} ago</strong>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="mt-4 d-grid gap-2">
+            {% if single_project.live_url %}
+            <a href="{{ single_project.live_url }}" target="_blank" rel="noopener noreferrer"
+              class="btn btn-primary-custom py-2 fw-semibold rounded-3">
+              Live Demo <i class="fa-solid fa-arrow-up-right-from-square ms-2" aria-hidden="true"></i>
+            </a>
+            {% endif %}
+
+            {% if single_project.github_url %}
+            <a href="{{ single_project.github_url }}" target="_blank" rel="noopener noreferrer"
+              class="btn btn-outline-custom py-2 fw-semibold rounded-3">
+              GitHub Repository <i class="fa-brands fa-github ms-2" aria-hidden="true"></i>
+            </a>
+            {% endif %}
+          </div>
+        </aside>
+      </div>
+
+    </div>
+
+    <!-- Back Navigation Button -->
+    <div class="mt-4">
+      <a href="{% url 'projects:projects_page' %}" class="btn btn-outline-custom px-4 py-2 rounded-pill">
+        <i class="fa-solid fa-arrow-left-long me-2" aria-hidden="true"></i> Back to Projects
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  // Toggle between 50-word summary and full project description
+  function toggleDescription() {
+    const shortDesc = document.getElementById('shortDesc');
+    const fullDesc = document.getElementById('fullDesc');
+    const btn = document.getElementById('toggleDescBtn');
+
+    if (fullDesc.classList.contains('d-none')) {
+      shortDesc.classList.add('d-none');
+      fullDesc.classList.remove('d-none');
+      btn.innerHTML = 'Show less <i class="fa-solid fa-chevron-up ms-1 small" aria-hidden="true"></i>';
+    } else {
+      fullDesc.classList.add('d-none');
+      shortDesc.classList.remove('d-none');
+      btn.innerHTML = 'Read more <i class="fa-solid fa-chevron-down ms-1 small" aria-hidden="true"></i>';
+    }
+  }
+</script>
+
+
 {% endblock %}

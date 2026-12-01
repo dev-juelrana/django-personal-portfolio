@@ -3,14 +3,14 @@ from .models import SkillsCategory, Skill
 from django.db.models import Prefetch
 # Create your views here.
 
-def skill_categry(request):
+def skill_category(request):
     categories = SkillsCategory.objects.all()
     
 
     context = {
         'categories' : categories,
     }
-    return render(request, 'skills/skill_categry.html', context)
+    return render(request, 'skills/skill_category.html', context)
 
 
 def skill_details(request):

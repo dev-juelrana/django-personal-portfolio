@@ -1,65 +1,123 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
 {% block content %}
 
-<!-- Hero -->
+<!-- Hero Section -->
 <section id="home" class="hero-section section-space">
   <div class="container">
     <div class="row align-items-center gy-5">
+      <!-- Left Column: Intro & CTA -->
       <div class="col-lg-7">
-        <!-- <div class="eyebrow"><span class="status-dot"></span> AVAILABLE FOR OPPORTUNITIES</div> -->
-        <p class="hero-kicker">Hello, I'm</p>
-        <h1 class="hero-title"><span class="brand-name">Juel Rana</span><span class="accent">.</span><br><span
-            class="title-muted">I
-            build
-            digital</span><br>experiences.</h1>
-        <p class="hero-copy">A Python &amp; Django developer focused on building clean, useful and reliable web
-          applications — from thoughtful interfaces to powerful backends.</p>
-        <div class="d-flex flex-wrap gap-3 mt-4">
-          <a class="btn btn-primary-custom" href="#projects">Explore my work <i
-              class="bi bi-arrow-up-right ms-2"></i></a>
-          <a class="btn btn-outline-custom" href="assets/resume.pdf" download><i
-              class="bi bi-download me-2"></i>Download CV</a>
+        <div class="eyebrow">
+          <span class="status-dot" aria-hidden="true"></span> AVAILABLE FOR
+          OPPORTUNITIES
         </div>
+
+        <p class="hero-kicker">Hello, I'm</p>
+        <h1 class="hero-title">
+          <span class="brand-name">Juel Rana</span><span class="text-accent">.</span><br />
+          <span class="title-muted">I build digital</span><br />experiences.
+        </h1>
+
+        <p class="hero-copy">
+          A Python &amp; Django developer focused on building clean, useful and
+          reliable web applications — from thoughtful interfaces to powerful
+          backends.
+        </p>
+
+        <!-- Action Buttons -->
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a class="btn-primary-custom" href="{% url 'projects:projects_page' %}">
+            Explore my work
+            <i class="bi bi-arrow-up-right ms-2" aria-hidden="true"></i>
+          </a>
+          <a class="btn-outline-custom" href="" download>
+            <i class="bi bi-download me-2" aria-hidden="true"></i>Download CV
+          </a>
+        </div>
+
+        <!-- Social Links -->
         <div class="hero-socials d-flex align-items-center gap-3 mt-5">
           <span class="social-label">FIND ME ON</span>
           {% for link in social_links %}
-          <a class="text-normalize" href="{{ link.url }}">
-            <i class="{{ link.icon }}"></i> </a>
+          <a class="social-icon-link" href="{{ link.url }}" target="_blank" rel="noopener noreferrer"
+            aria-label="{{ link.platform|default:'Social Link' }}">
+            <i class="{{ link.icon }}" aria-hidden="true"></i>
+          </a>
           {% endfor %}
         </div>
       </div>
+
+      <!-- Right Column: Interactive Code Window Visual -->
       <div class="col-lg-5">
         <div class="hero-visual">
-          <div class="visual-glow"></div>
+          <div class="visual-glow" aria-hidden="true"></div>
+
           <div class="code-window">
-            <div class="window-top"><span></span><span></span><span></span><small>developer.py</small></div>
+            <div class="window-top">
+              <span></span><span></span><span></span>
+              <small>developer.py</small>
+            </div>
             <div class="code-content">
-              <div><span class="code-purple">class</span> <span class="code-yellow">Developer</span>:</div>
-              <div class="ps-4">name = <span class="code-green">"Juel Rana"</span></div>
-              <div class="ps-4">role = <span class="code-green">"Full-Stack Developer"</span></div>
+              <div>
+                <span class="code-purple">class</span>
+                <span class="code-yellow">Developer</span>:
+              </div>
+              <div class="ps-4">
+                name = <span class="code-green">"Juel Rana"</span>
+              </div>
+              <div class="ps-4">
+                role = <span class="code-green">"Full-Stack Developer"</span>
+              </div>
               <div class="ps-4">stack = [</div>
-              <div class="ps-5"><span class="code-green">"Python"</span>, <span class="code-green">"Django"</span>,
+              <div class="ps-5">
+                <span class="code-green">"Python"</span>,
+                <span class="code-green">"Django"</span>,
               </div>
-              <div class="ps-5"><span class="code-green">"JavaScript"</span>, <span class="code-green">"React"</span>,
+              <div class="ps-5">
+                <span class="code-green">"JavaScript"</span>,
+                <span class="code-green">"React"</span>,
               </div>
-              <div class="ps-5"><span class="code-green">"Bootstrapp"</span>, <span class="code-green">"Talewind"</span>
+              <div class="ps-5">
+                <span class="code-green">"Bootstrap"</span>,
+                <span class="code-green">"Tailwind"</span>,
               </div>
-              <div class="ps-5"><span class="code-green">"HTML"</span>, <span class="code-green">"CSS"</span></div>
+              <div class="ps-5">
+                <span class="code-green">"HTML5"</span>,
+                <span class="code-green">"CSS3"</span>
+              </div>
               <div class="ps-4">]</div>
-              <div class="mt-3"><span class="code-purple">def</span> <span class="code-yellow">build</span>(self):
+              <div class="mt-3">
+                <span class="code-purple">def</span>
+                <span class="code-yellow">build</span>(self):
               </div>
-              <div class="ps-4"><span class="code-purple">return</span> <span class="code-green">"Something
-                  meaningful."</span></div>
-              <div class="code-cursor mt-3">▍</div>
+              <div class="ps-4">
+                <span class="code-purple">return</span>
+                <span class="code-green">"Something meaningful."</span>
+              </div>
+              <div class="code-cursor mt-3" aria-hidden="true">▍</div>
             </div>
           </div>
-          <div class="floating-chip chip-python"><i class="bi bi-filetype-py"></i> Python</div>
-          <div class="floating-chip chip-django"><i class="bi bi-box"></i> Django</div>
-          <div class="floating-chip chip-bootstrap"><i class="bi bi-bootstrap"></i> Bootstrap</div>
-          <div class="visual-caption"><span class="caption-line"></span> Turning ideas into working products</div>
+
+          <!-- Floating Tech Chips -->
+          <div class="floating-chip chip-python">
+            <i class="bi bi-filetype-py" aria-hidden="true"></i> Python
+          </div>
+          <div class="floating-chip chip-django">
+            <i class="bi bi-box" aria-hidden="true"></i> Django
+          </div>
+          <div class="floating-chip chip-bootstrap">
+            <i class="bi bi-bootstrap" aria-hidden="true"></i> Bootstrap
+          </div>
+
+          <div class="visual-caption">
+            <span class="caption-line" aria-hidden="true"></span> Turning ideas
+            into working products
+          </div>
         </div>
       </div>
     </div>
+
+    <!-- Bottom Divider & Stats -->
     <div class="hero-bottom-line"></div>
     <div class="row g-4 hero-stats">
       <div class="col-6 col-md-3">
@@ -75,225 +133,402 @@
         <div class="stat-label">Learning mindset</div>
       </div>
       <div class="col-6 col-md-3">
-        <div class="stat-number"><i class="bi bi-code-slash"></i></div>
+        <div class="stat-number">
+          <i class="bi bi-code-slash" aria-hidden="true"></i>
+        </div>
         <div class="stat-label">Always building</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- About -->
-<section id="about" class="section-space section-soft">
-  <div class="container">
-    <div class="section-heading">
-      <span class="section-index">01 / ABOUT</span>
-      <h2 class="text-navy">A little about <span class="accent">me.</span></h2>
-      <p>Curiosity, consistency and a passion for solving problems with code.</p>
+<!-- About Section  -->
+<section id="about" class="py-5 bg-soft">
+  <div class="container py-lg-5">
+    <!-- Row 1: Centered Section Heading -->
+    <div class="row justify-content-center text-center mb-5">
+      <div class="col-lg-8">
+        <span class="text-uppercase fw-bold small text-accent">
+          01 / ABOUT
+        </span>
+        <h2 class="display-5 fw-bold text-main mt-2 mb-3 text-capitalize">
+          A little <span class="text-accent">about me.</span>
+        </h2>
+        <p class="text-muted lead mb-0">
+          Curiosity, consistency and a passion for solving problems with code.
+        </p>
+      </div>
     </div>
-    <div class="row align-items-center gy-4">
+
+    <!-- Row 2: Main Body (Left Card + Right Bio) -->
+    <div class="row align-items-center g-5 mt-3">
+      <!-- Left Column: Visual Card -->
       <div class="col-lg-5">
-        <div class="about-card">
-          <div class="about-avatar"><span>JR</span></div>
-          <div class="about-card-bottom"><span class="mini-label">CURRENT FOCUS</span><strong>Building better web
-              experiences</strong><span class="about-location"><i class="bi bi-geo-alt me-1"></i> Your
-              location</span></div>
-          <span class="about-decoration">✳</span>
+        <div class="card bg-secondary-surface border-line rounded-4 box-shadow p-4">
+          <div class="card-body d-flex flex-column justify-content-between gap-4 p-2">
+            <!-- Top Decoration Icon -->
+            <div class="text-end">
+              <i class="fa-solid fa-code fs-4 text-accent" aria-hidden="true"></i>
+            </div>
+
+            <!-- Center Monogram Avatar -->
+            <div class="text-center py-4">
+              <div class="ratio ratio-1x1 w-50 mx-auto">
+                <div
+                  class="rounded-circle bg-accent-dark bg-gradient d-flex align-items-center justify-content-center text-white fw-bold display-4 box-shadow border-line">
+                  JR
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Focus Card -->
+            <div class="p-3 rounded-3 bg-main border-line">
+              <span class="d-block text-uppercase fw-bold small text-accent mb-1">
+                CURRENT FOCUS
+              </span>
+              <strong class="d-block text-main">
+                Building better web experiences
+              </strong>
+              <span class="d-block text-muted small mt-1">
+                <i class="fa-solid fa-location-dot me-1 text-accent" aria-hidden="true"></i>
+                Bangladesh
+              </span>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="col-lg-7 ps-lg-5">
-        <h3 class="content-title">I enjoy turning complex problems into <span class="accent">simple
-            solutions.</span></h3>
-        <p class="body-copy">I'm a developer who enjoys working across the web stack. I use Python and Django to
-          build the backend, and HTML, CSS, Bootstrap and JavaScript to create responsive user interfaces.</p>
-        <p class="body-copy">I believe good software is more than code that works. It should be understandable,
-          maintainable, accessible and useful to the people who use it.</p>
-        <div class="row g-3 mt-3">
+
+      <!-- Right Column: Bio & Highlights -->
+      <div class="col-lg-7">
+        <h3 class="h2 fw-bold text-accent lh-base mb-3">
+          I enjoy turning complex problems into simple solutions.
+        </h3>
+
+        <p class="text-muted lh-lg mb-3">
+          I'm a developer who enjoys working across the web stack. I use Python
+          and Django to build the backend, and HTML, CSS, Bootstrap and
+          JavaScript to create responsive user interfaces.
+        </p>
+
+        <p class="text-muted lh-lg mb-4">
+          I believe good software is more than code that works. It should be
+          understandable, maintainable, accessible and useful to the people who
+          use it.
+        </p>
+
+        <!-- Key Highlights Grid -->
+        <div class="row g-3 mb-4">
           <div class="col-sm-6">
-            <div class="info-item"><i class="bi bi-check2-circle"></i><span>Clean, maintainable code</span></div>
+            <div class="d-flex align-items-center gap-2 text-main fw-semibold small">
+              <i class="fa-solid fa-circle-check fs-5 text-accent" aria-hidden="true"></i>
+              <span>Clean, maintainable code</span>
+            </div>
           </div>
           <div class="col-sm-6">
-            <div class="info-item"><i class="bi bi-check2-circle"></i><span>Responsive interfaces</span></div>
+            <div class="d-flex align-items-center gap-2 text-main fw-semibold small">
+              <i class="fa-solid fa-circle-check fs-5 text-accent" aria-hidden="true"></i>
+              <span>Responsive interfaces</span>
+            </div>
           </div>
           <div class="col-sm-6">
-            <div class="info-item"><i class="bi bi-check2-circle"></i><span>Problem solving</span></div>
+            <div class="d-flex align-items-center gap-2 text-main fw-semibold small">
+              <i class="fa-solid fa-circle-check fs-5 text-accent" aria-hidden="true"></i>
+              <span>Problem solving</span>
+            </div>
           </div>
           <div class="col-sm-6">
-            <div class="info-item"><i class="bi bi-check2-circle"></i><span>Continuous learning</span></div>
+            <div class="d-flex align-items-center gap-2 text-main fw-semibold small">
+              <i class="fa-solid fa-circle-check fs-5 text-accent" aria-hidden="true"></i>
+              <span>Continuous learning</span>
+            </div>
           </div>
         </div>
-        <a href="#contact" class="text-link mt-4 d-inline-flex">More about me <i
-            class="bi bi-arrow-up-right ms-2"></i></a>
+
+        <!-- Action Button -->
+        <a href="{% url 'about' %}" class="btn-outline-custom">
+          More about me
+          <i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i>
+        </a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Skills -->
-<section id="skills" class="section-space">
-  <div class="container">
-    <div class="section-heading">
-      <span class="section-index">02 / TOOLKIT</span>
-      <h2 class="text-navy">Technologies I <span class="accent">work with.</span></h2>
-      <p>The tools I use to plan, build and improve web applications.</p>
+<!-- Skill Section -->
+<section id="skills" class="py-5 bg-main">
+  <div class="container py-lg-4">
+    <!-- 1. Top Section: Skill Header -->
+    <div class="row justify-content-center border-bottom border-3 border-success pb-5">
+      <div class="col-lg-8 text-center">
+        <span
+          class="badge bg-success bg-opacity-10 text-accent border border-success border-opacity-25 px-3 py-2 rounded-pill fw-semibold mb-3">
+          <i class="fa-solid fa-laptop-code me-2" aria-hidden="true"></i>02 / MY
+          EXPERTISE
+        </span>
+        <h2 class="display-5 fw-bold text-main mb-3">
+          Skills &amp; <span class="text-accent">Technologies</span>
+        </h2>
+        <p class="text-muted lead mb-0">
+          A breakdown of my core technical skills, proficiency levels, and the
+          tools I use to build modern web applications.
+        </p>
+      </div>
     </div>
-    <div class="row g-3">
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="skill-card"><i class="bi bi-filetype-py skill-icon"></i>
-          <h3>Python</h3><span>Backend language</span>
+
+    <!-- 2. Bottom Section: Skill Categories Cards -->
+    <div class="row g-4 py-5 justify-content-center">
+      {% for cat in categories %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card card-hover-lift h-100 bg-secondary-surface border-line box-shadow rounded-4 text-center p-4">
+          <!-- Category Title -->
+          <h4 class="fw-bold text-main mb-4">{{ cat.name }}</h4>
+
+          <div class="card-body d-flex flex-column align-items-center p-0">
+            <!-- Circular Progress Bar -->
+            <div class="circular-progress shadow-sm mb-3" style="--progress: {{cat.proficiency}}">
+              {% if cat.icon %}
+              <span class="text-main progress-value "><i class="{{ cat.icon}} fs-1"></i></span>
+              {% else %}
+              <b class="text-accent progress-value ">{{ cat.name }}</b>
+              {% endif %}
+            </div>
+
+            <!-- Percentage Badge -->
+            <span class="badge bg-main text-accent border-line px-3 py-2 rounded-pill mb-3">
+              <b class="text-main">{{cat.proficiency}}%</b> Proficiency
+            </span>
+
+            <!-- Action Buttons -->
+            <div class="mt-auto w-100">
+              <a href="{% url 'skill_category' %}"
+                class="btn btn-primary-custom text-capitalize rounded-pill w-100 fw-medium mb-3">
+                see more
+                <i class="fa-solid fa-arrow-right-long mx-2" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="skill-card"><i class="bi bi-layers skill-icon"></i>
-          <h3>Django</h3><span>Web framework</span>
-        </div>
-      </div>
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="skill-card"><i class="bi bi-filetype-html skill-icon"></i>
-          <h3>HTML5</h3><span>Web structure</span>
-        </div>
-      </div>
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="skill-card"><i class="bi bi-filetype-css skill-icon"></i>
-          <h3>CSS3</h3><span>Web styling</span>
-        </div>
-      </div>
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="skill-card"><i class="bi bi-bootstrap skill-icon"></i>
-          <h3>Bootstrap</h3><span>Responsive UI</span>
-        </div>
-      </div>
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="skill-card"><i class="bi bi-filetype-js skill-icon"></i>
-          <h3>JavaScript</h3><span>Web interaction</span>
-        </div>
-      </div>
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="skill-card"><i class="bi bi-database skill-icon"></i>
-          <h3>SQLite</h3><span>Database</span>
-        </div>
-      </div>
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="skill-card"><i class="bi bi-git skill-icon"></i>
-          <h3>Git &amp; GitHub</h3><span>Version control</span>
-        </div>
-      </div>
+      {% endfor %}
+    </div>
+    <div class="text-center mt-2">
+      <a href="" class="btn btn-outline-custom text-capitalize px-4 rounded-pill">
+        contact me <i class="fa-solid fa-arrow-right-long ms-2" aria-hidden="true"></i>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- Projects -->
-<section id="projects" class="section-space section-soft">
+<!-- Featured Projects Section  -->
+<section id="projects" class="section-space bg-soft">
   <div class="container">
-    <div class="section-heading d-flex flex-column flex-md-row justify-content-center ">
-      <div><span class="section-index">03 / SELECTED WORK</span>
-        <h2 class="text-navy">Things I've <span class="accent">built.</span></h2>
-        <p>A selection of projects that reflect how I think and build.</p>
+
+    <!-- Row 1: Centered Section Heading -->
+    <div class="row justify-content-center text-center mb-5">
+      <div class="col-lg-8">
+        <span class="section-index">03 / SELECTED WORK</span>
+        <h2 class="display-5 fw-bold text-main mt-2 mb-3">
+          Things I've <span class="text-accent">built.</span>
+        </h2>
+        <p class="text-muted lead mb-0">
+          A selection of projects that reflect how I think and build.
+        </p>
       </div>
     </div>
 
-    <div class="row g-4 border-top border-success">
+    <!-- Row 2: Featured Project Cards Grid -->
+    <div class="row g-4 pt-4 border-top border-3 border-success justify-content-center">
       {% for project in featured_projects %}
       <div class="col-lg-4 col-md-6">
-        <div class="card project-card h-100 border-0 shadow-sm">
-          {% if project.thumbnail.url %}
-          <img class="card-img-top project-thumbnail mb-3" src="{{project.thumbnail.url }}" alt="{{ project.title }}">
+        <div class="card card-hover-lift h-100 bg-secondary-surface border-line box-shadow rounded-4 overflow-hidden">
+
+          <!-- Project Thumbnail -->
+          {% if project.thumbnail %}
+          <img class="card-img-top object-fit-cover" style="height: 210px;" src="{{ project.thumbnail.url }}"
+            alt="{{ project.title }}">
+          {% else %}
+          <div
+            class="bg-main d-flex align-items-center justify-content-center border-bottom border-secondary border-opacity-25"
+            style="height: 210px;">
+            <i class="fa-solid fa-laptop-code text-accent display-4" aria-hidden="true"></i>
+          </div>
           {% endif %}
-          <div class="card-body p-4">
-            <h5 class="card-title fw-bold text-accent">{{ project.title }}</h5>
-            <p class="card-text text-muted">{{ project.description | truncatewords:15 }} </p>
-            <div class="project-technologies mb-3">
+
+          <!-- Card Body -->
+          <div class="card-body p-4 d-flex flex-column">
+            <h5 class="card-title fw-bold text-main mb-2">{{ project.title }}</h5>
+            <p class="card-text text-muted small lh-lg mb-3">
+              {{ project.description|truncatewords:15 }}
+            </p>
+
+            <!-- Tech Stack Badges -->
+            <div class="d-flex flex-wrap gap-1 mb-4">
               {% for tech in project.technologies.all %}
-              <span class="badge bg-light text-dark border me-1 mb-1">{{ tech.name }}</span>
+              <span class="badge bg-main text-accent border-line fw-medium px-2 py-1">
+                {{ tech.name }}
+              </span>
               {% endfor %}
             </div>
-            <div class="text-center">
+
+            <!-- Action Button -->
+            <div class="mt-auto">
               <a href="{% url 'projects:project_detail' project.slug %}"
-                class="btn btn-outline-custom btn-sm text-capitalize">view
-                project</a>
+                class="btn btn-outline-custom btn-sm w-100 rounded-pill text-capitalize">
+                View Project <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i>
+              </a>
             </div>
           </div>
+
         </div>
       </div>
       {% empty %}
-      <div class="col-12 text-center">
-        <p class="text-muted text-capitalize">no featured projects available yet.</p>
+      <div class="col-lg-8 text-center py-4">
+        <div class="card bg-secondary-surface border-line rounded-4 p-4">
+          <p class="text-muted text-capitalize mb-0">
+            No featured projects available yet.
+          </p>
+        </div>
       </div>
       {% endfor %}
-      <div class="text-center mt-5">
-        <a href="{% url 'projects:projects_page' %}" class="btn btn-primary-custom px-4 text-capitalize">view all
-          projects</a>
-      </div>
+    </div>
+
+    <!-- View All Projects Button -->
+    <div class="text-center mt-5">
+      <a href="{% url 'projects:projects_page' %}" class="btn btn-primary-custom px-4 rounded-pill text-capitalize">
+        View All Projects <i class="fa-solid fa-arrow-right-long ms-2" aria-hidden="true"></i>
+      </a>
     </div>
 
   </div>
 </section>
 
-<!-- Experience -->
-<section id="experience" class="section-space">
+<!-- Experience / Journey Section  -->
+<section id="experience" class="section-space bg-main">
   <div class="container">
-    <div class="section-heading"><span class="section-index">04 / JOURNEY</span>
-      <h2 class="text-navy">Learning by <span class="accent">building.</span></h2>
-      <p>A snapshot of my development journey.</p>
-    </div>
-    <div class="timeline">
-      <div class="timeline-item">
-        <div class="timeline-marker"></div>
-        <div class="timeline-date">CURRENT</div>
-        <div class="timeline-content">
-          <h3>Independent Developer</h3><span class="timeline-subtitle">Self-directed learning &amp; projects</span>
-          <p>Building practical projects with Python, Django and modern frontend technologies while strengthening
-            software engineering fundamentals.</p>
-        </div>
+
+    <!-- Row 1: Centered Section Heading -->
+    <div class="row justify-content-center text-center mb-5">
+      <div class="col-lg-8">
+        <span class="section-index">04 / JOURNEY</span>
+        <h2 class="display-5 fw-bold text-main mt-2 mb-3">
+          Learning by <span class="text-accent">building.</span>
+        </h2>
+        <p class="text-muted lead mb-0">
+          A snapshot of my development journey.
+        </p>
       </div>
-      <div class="timeline-item">
-        <div class="timeline-marker"></div>
-        <div class="timeline-date">ONGOING</div>
-        <div class="timeline-content">
-          <h3>Full-Stack Development</h3><span class="timeline-subtitle">Learning path</span>
-          <p>Developing skills in database design, backend architecture, frontend integration, testing and
-            deployment.</p>
+    </div>
+
+    <!-- Row 2: Timeline Items -->
+    <div class="row justify-content-center">
+      <div class="col-lg-9">
+        <div class="timeline">
+
+          <!-- Timeline Item 1 -->
+          <div class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-content bg-secondary-surface border-line box-shadow card-hover-lift rounded-4 p-4">
+              <span class="timeline-date d-inline-block mb-2">
+                <i class="fa-regular fa-calendar me-1" aria-hidden="true"></i> CURRENT
+              </span>
+              <h3 class="h4 fw-bold text-main mb-1">Independent Developer</h3>
+              <span class="timeline-subtitle d-block text-accent small fw-semibold mb-3">
+                Self-directed learning &amp; projects
+              </span>
+              <p class="text-muted mb-0 lh-lg">
+                Building practical projects with Python, Django and modern frontend
+                technologies while strengthening software engineering fundamentals.
+              </p>
+            </div>
+          </div>
+
+          <!-- Timeline Item 2 -->
+          <div class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-content bg-secondary-surface border-line box-shadow card-hover-lift rounded-4 p-4">
+              <span class="timeline-date d-inline-block mb-2">
+                <i class="fa-solid fa-spinner me-1" aria-hidden="true"></i> ONGOING
+              </span>
+              <h3 class="h4 fw-bold text-main mb-1">Full-Stack Development</h3>
+              <span class="timeline-subtitle d-block text-accent small fw-semibold mb-3">
+                Learning path
+              </span>
+              <p class="text-muted mb-0 lh-lg">
+                Developing skills in database design, backend architecture, frontend
+                integration, testing and deployment.
+              </p>
+            </div>
+          </div>
+
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Contact -->
-<section id="contact" class="section-space contact-section">
+
+<!-- Contact Section (Dark Mode) -->
+<section id="contact" class="section-space bg-soft" data-bs-theme="dark">
   <div class="container">
-    <div class="contact-panel">
+    <div class="contact-panel bg-secondary-surface border-line box-shadow rounded-4 p-4 p-md-5">
       <div class="row gy-5 align-items-center">
+
+        <!-- Left Column: Contact Info -->
         <div class="col-lg-5">
           <span class="section-index">05 / GET IN TOUCH</span>
-          <h2>Have a project<br>in <span class="accent">mind?</span></h2>
-          <p>I'm always interested in discussing ideas, collaboration and opportunities. Send me a message.</p>
-          <a href="mailto:hello@example.com" class="contact-email">hello@example.com <i
-              class="bi bi-arrow-up-right"></i></a>
+          <h2 class="display-5 fw-bold text-main text-capitalize mt-2 mb-3">
+            Have a project<br> <span class="text-accent">in mind?</span>
+          </h2>
+          <p class="text-muted lh-lg mb-4">
+            I'm always interested in discussing ideas, collaboration and
+            opportunities. Send me a message.
+          </p>
+          <a href="mailto:{{ site_setting.email|default:'hello@example.com' }}"
+            class="d-inline-flex align-items-center fw-bold text-accent fs-5">
+            {{ site_setting.email|default:"hello@example.com" }}
+            <i class="fa-solid fa-arrow-up-right-from-square ms-2 fs-6" aria-hidden="true"></i>
+          </a>
         </div>
+
+        <!-- Right Column: Contact Form -->
         <div class="col-lg-7">
-          <!-- Frontend demo only. Connect this form to a Django view before production. -->
-          <form class="contact-form" id="contactForm">
+          <form method="POST" class="contact-form" id="contactForm">
+            {% csrf_token %}
             <div class="row g-3">
-              <div class="col-md-6"><label for="name" class="form-label">Your name</label><input class="form-control"
-                  type="text" id="name" name="name" placeholder="John Doe" required></div>
-              <div class="col-md-6"><label for="email" class="form-label">Email address</label><input
-                  class="form-control" type="email" id="email" name="email" placeholder="john@example.com" required>
+              <div class="col-md-6">
+                <label for="name" class="form-label text-accent small fw-semibold">Your name</label>
+                <input class="form-control bg-main text-muted border-line py-2" type="text" id="name" name="name"
+                  placeholder="Your Name.." required>
               </div>
-              <div class="col-12"><label for="subject" class="form-label">Subject</label><input class="form-control"
-                  type="text" id="subject" name="subject" placeholder="What would you like to discuss?" required>
+              <div class="col-md-6">
+                <label for="email" class="form-label text-accent small fw-semibold">Email address</label>
+                <input class="form-control bg-main text-muted border-line py-2" type="email" id="email" name="email"
+                  placeholder="name@example.com" required>
               </div>
-              <div class="col-12"><label for="message" class="form-label">Message</label><textarea class="form-control"
-                  id="message" name="message" rows="4" placeholder="Write your message..." required></textarea></div>
-              <div class="col-12 d-flex flex-wrap align-items-center gap-3"><button class="btn btn-primary-custom"
-                  type="submit">Send message <i class="bi bi-send ms-2"></i></button><span class="form-note"
-                  id="formNote">Demo form — Django integration required.</span></div>
+              <div class="col-12">
+                <label for="subject" class="form-label text-accent small fw-semibold">Subject</label>
+                <input class="form-control bg-main text-muted border-line py-2" type="text" id="subject" name="subject"
+                  placeholder="What would you like to discuss?" required>
+              </div>
+              <div class="col-12">
+                <label for="message" class="form-label text-accent small fw-semibold">Message</label>
+                <textarea class="form-control bg-main text-main border-line" id="message" name="message" rows="4"
+                  placeholder="Write your message..." required></textarea>
+              </div>
+              <div class="col-12 mt-4">
+                <button class="btn btn-primary-custom px-4 py-2" type="submit">
+                  Send message <i class="fa-solid fa-paper-plane ms-2" aria-hidden="true"></i>
+                </button>
+              </div>
             </div>
           </form>
         </div>
+
       </div>
     </div>
   </div>
 </section>
-</main>
+
+
 
 {% endblock%}
