@@ -124,8 +124,8 @@
               {% for image in single_project.images.all %}
               <div class="carousel-item {% if forloop.first %}active{% endif %}">
                 <a href="{{ image.image.url }}" target="_blank" rel="noopener noreferrer">
-                  <img src="{{ image.image.url }}" class="d-block w-100 object-fit-cover"
-                    alt="{{ image.caption|default:single_project.title }}" style="height: 320px;">
+                  <img src="{{ image.image.url }}" class="d-block w-100 object-fit-cover" alt="{{ image.caption }}"
+                    style="height: 320px;">
                 </a>
                 {% if image.caption %}
                 <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded-2 py-1 px-2">
@@ -209,9 +209,11 @@
         <i class="fa-solid fa-arrow-left-long me-2" aria-hidden="true"></i> Back to Projects
       </a>
     </div>
-
   </div>
 </section>
+
+
+
 
 <script>
   // Toggle between 50-word summary and full project description
