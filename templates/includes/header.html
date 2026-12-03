@@ -74,7 +74,7 @@
             >
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="{% url 'home' %}#experience"
+            <a class="nav-link {% if '/experience/' in request.path %}active fw-bold{% endif %}" href="{% url 'experience_list' %}"
               >Experience</a
             >
           </li>

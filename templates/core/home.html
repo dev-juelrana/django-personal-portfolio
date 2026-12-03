@@ -402,69 +402,92 @@
   </div>
 </section>
 
-<!-- Experience / Journey Section  -->
+<!-- Home Experience Section (Dynamic + Dark Mode) -->
 <section id="experience" class="section-space bg-main">
   <div class="container">
 
-    <!-- Row 1: Centered Section Heading -->
+    <!-- 1. Centered Section Header -->
     <div class="row justify-content-center text-center mb-5">
       <div class="col-lg-8">
         <span class="section-index">04 / JOURNEY</span>
         <h2 class="display-5 fw-bold text-main mt-2 mb-3">
-          Learning by <span class="text-accent">building.</span>
+          My <span class="text-accent">Experience</span>
         </h2>
         <p class="text-muted lead mb-0">
-          A snapshot of my development journey.
+          My professional journey and work experience.
         </p>
       </div>
     </div>
 
-    <!-- Row 2: Timeline Items -->
-    <div class="row justify-content-center">
-      <div class="col-lg-9">
-        <div class="timeline">
+    <!-- 2. Experience Cards Grid -->
+    <div class="row g-4 justify-content-center">
+      {% for experience in experiences %}
+        <div class="col-md-6 col-lg-4">
+          <article class="card card-hover-lift h-100 bg-secondary-surface border-line box-shadow rounded-4 p-4">
+            <div class="card-body d-flex flex-column p-0">
 
-          <!-- Timeline Item 1 -->
-          <div class="timeline-item">
-            <div class="timeline-marker" aria-hidden="true"></div>
-            <div class="timeline-content bg-secondary-surface border-line box-shadow card-hover-lift rounded-4 p-4">
-              <span class="timeline-date d-inline-block mb-2">
-                <i class="fa-regular fa-calendar me-1" aria-hidden="true"></i> CURRENT
-              </span>
-              <h3 class="h4 fw-bold text-main mb-1">Independent Developer</h3>
-              <span class="timeline-subtitle d-block text-accent small fw-semibold mb-3">
-                Self-directed learning &amp; projects
-              </span>
-              <p class="text-muted mb-0 lh-lg">
-                Building practical projects with Python, Django and modern frontend
-                technologies while strengthening software engineering fundamentals.
+              <!-- Top Row: Icon & Employment Type Badge -->
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                <div class="bg-main text-accent border-line rounded-3 d-inline-flex align-items-center justify-content-center p-2">
+                  <i class="fa-solid fa-briefcase fs-5" aria-hidden="true"></i>
+                </div>
+                {% if experience.get_employment_type_display %}
+                  <span class="badge bg-success bg-opacity-10 text-accent border border-success border-opacity-25 rounded-pill px-3 py-1">
+                    {{ experience.get_employment_type_display }}
+                  </span>
+                {% endif %}
+              </div>
+
+              <!-- Job Title & Company -->
+              <h5 class="fw-bold text-main mb-1">{{ experience.job_title }}</h5>
+              <h6 class="text-accent small fw-semibold mb-3">
+                <i class="fa-solid fa-building me-1" aria-hidden="true"></i> {{ experience.company }}
+              </h6>
+
+              <!-- Duration / Date -->
+              <p class="text-muted small mb-3 pb-2 border-bottom border-secondary border-opacity-25">
+                <i class="fa-regular fa-calendar text-accent me-1" aria-hidden="true"></i>
+                {{ experience.start_date|date:"M Y" }} —
+                {% if experience.is_current %}
+                  <strong class="text-accent">Present</strong>
+                {% elif experience.end_date %}
+                  {{ experience.end_date|date:"M Y" }}
+                {% else %}
+                  Not specified
+                {% endif %}
               </p>
-            </div>
-          </div>
 
-          <!-- Timeline Item 2 -->
-          <div class="timeline-item">
-            <div class="timeline-marker" aria-hidden="true"></div>
-            <div class="timeline-content bg-secondary-surface border-line box-shadow card-hover-lift rounded-4 p-4">
-              <span class="timeline-date d-inline-block mb-2">
-                <i class="fa-solid fa-spinner me-1" aria-hidden="true"></i> ONGOING
-              </span>
-              <h3 class="h4 fw-bold text-main mb-1">Full-Stack Development</h3>
-              <span class="timeline-subtitle d-block text-accent small fw-semibold mb-3">
-                Learning path
-              </span>
-              <p class="text-muted mb-0 lh-lg">
-                Developing skills in database design, backend architecture, frontend
-                integration, testing and deployment.
+              <!-- Short Description -->
+              <p class="text-muted small lh-lg mb-0 mt-auto">
+                {{ experience.description|truncatewords:18 }}
               </p>
-            </div>
-          </div>
 
+            </div>
+          </article>
         </div>
-      </div>
+
+      {% empty %}
+        <!-- Empty State -->
+        <div class="col-lg-8 text-center py-4">
+          <div class="card bg-secondary-surface border-line rounded-4 p-4">
+            <p class="text-muted mb-0">
+              Experience information coming soon.
+            </p>
+          </div>
+        </div>
+      {% endfor %}
     </div>
+
+    <!-- 3. View All Button -->
+    <div class="text-center mt-5">
+      <a href="{% url 'experience_list' %}" class="btn btn-outline-custom px-4 rounded-pill">
+        View All Experience <i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i>
+      </a>
+    </div>
+
   </div>
 </section>
+
 
 
 <!-- Contact Section (Dark Mode) -->

@@ -4,27 +4,10 @@
 
 {% block content %}
 
-<section class="projects-page py-5 bg-main text-main min-vh-100" data-bs-theme="dark">
-  <div class="container py-lg-4">
-
-    <!-- 1. Page Header -->
-    <div class="row justify-content-center text-center border-bottom border-3 border-success pb-5 mb-5">
-      <div class="col-lg-8">
-        <span
-          class="badge bg-success bg-opacity-10 text-accent border border-success border-opacity-25 text-uppercase px-3 py-2 rounded-pill fw-semibold mb-3">
-          <i class="fa-solid fa-folder-open me-2" aria-hidden="true"></i>MY PORTFOLIO
-        </span>
-        <h1 class="display-5 fw-bold text-main mb-3">
-          My <span class="text-accent">Projects</span>
-        </h1>
-        <p class="text-muted lead mb-0">
-          Explore my latest work, experiments and development projects.
-        </p>
-      </div>
-    </div>
-
-    <!-- 2. Search & Filters Form -->
-    <form method="GET" class="project-filter-form bg-secondary-surface border-line box-shadow rounded-4 p-4 mb-5">
+<section class="projects-page mb-5 bg-main text-main min-vh-100" data-bs-theme="dark">
+  <div class="container mb-lg-4">
+      <!-- 2. Search & Filters Form -->
+    <form method="GET" class="project-filter-form bg-secondary-surface border-line box-shadow  p-4 mb-5">
       <div class="row g-3 align-items-center">
 
         <!-- Search Input -->
@@ -78,6 +61,22 @@
 
       </div>
     </form>
+
+    <!-- 1. Page Header -->
+    <div class="row justify-content-center text-center pb-5 mb-5">
+      <div class="col-lg-8">
+        <span
+          class="badge bg-success bg-opacity-10 text-accent border border-success border-opacity-25 text-uppercase px-3 py-2 rounded-pill fw-semibold mb-3">
+          <i class="fa-solid fa-folder-open me-2" aria-hidden="true"></i>MY PORTFOLIO
+        </span>
+        <h1 class="display-5 fw-bold text-main mb-3">
+          My <span class="text-accent">Projects</span>
+        </h1>
+        <p class="text-muted lead mb-0">
+          Explore my latest work, experiments and development projects.
+        </p>
+      </div>
+    </div>
 
     <!-- 3. Project Cards Grid -->
     <div class="row g-4 justify-content-center">

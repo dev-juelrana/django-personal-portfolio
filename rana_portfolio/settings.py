@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'about',
     'skills',
     'projects',
+    'experience',
 ]
 
 MIDDLEWARE = [
