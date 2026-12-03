@@ -79,12 +79,12 @@
             >
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="{% url 'home' %}#contact">Contact</a>
+            <a class="nav-link {% if '/contact/' in request.path %}active fw-bold{% endif %}" href="{% url 'contact' %}">Contact</a>
           </li>
           <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
             <a
               class="btn-primary-custom w-100 w-lg-auto"
-              href="{% url 'home' %}#contact"
+              href="{% url 'contact' %}"
             >
               Let's talk
               <i class="bi bi-arrow-up-right ms-1" aria-hidden="true"></i>
