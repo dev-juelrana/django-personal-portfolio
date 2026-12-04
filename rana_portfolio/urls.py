@@ -29,6 +29,7 @@ urlpatterns = [
     path('projects/', include('projects.urls')),
     path('experience/', include('experience.urls')),
     path('contact/', include('contact.urls')),
+    path('resume/', include('resume.urls')),
 ]
 
 if settings.DEBUG:
