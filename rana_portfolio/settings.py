@@ -131,8 +131,8 @@ STATICFILES_DIRS = [
 ]
 
 # Media files configuration
-STATIC_URL = '/media/'
-STATIC_ROOT = BASE_DIR / 'media'
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'uploads'
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
